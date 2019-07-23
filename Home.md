@@ -17,9 +17,13 @@ necrolua.enumtypes(mask, cb)
 + `cb` A Lua function that receives symbol information.
 #### Remarks
 The callback function receives two arguments:
-+ A [`SYMBOL_INFO`](https://docs.microsoft.com/en-us/windows/win32/api/dbghelp/ns-dbghelp-_symbol_info) structure. It has the additional "magic: property `NameLuaStr` that has a Lua string.
++ A [`SYMBOL_INFO`](https://docs.microsoft.com/en-us/windows/win32/api/dbghelp/ns-dbghelp-_symbol_info) structure. It has the additional "magic" property `NameLuaStr` that has a Lua string.
 + The symbol/type size (may be 0).
 The callback function can return `false` to halt the enumeration.
+You can retrieve the full type definition of symbol with `typedef`:
+```lua
+print( necrolua.typedef(Info.Index, Info.NameLuaStr) )
+```
 #### Example
 ```lua
 -- List all symbols related to the Player class.
