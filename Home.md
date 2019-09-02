@@ -17,7 +17,7 @@ necrolua.enumtypes(mask, cb)
 + `cb` A Lua function that receives symbol information.
 #### Remarks
 The callback function receives two arguments:
-+ A [`SYMBOL_INFO`](https://docs.microsoft.com/en-us/windows/win32/api/dbghelp/ns-dbghelp-_symbol_info) structure. It has the additional "magic" property `NameLuaStr` that has a Lua string.
++ A [`SYMBOL_INFO`](https://docs.microsoft.com/en-us/windows/win32/api/dbghelp/ns-dbghelp-symbol_info) structure. It has the additional "magic" property `NameLuaStr` that has a Lua string.
 + The symbol/type size (may be 0).
 The callback function can return `false` to halt the enumeration.
 You can retrieve the full type definition of symbol with `typedef`:
@@ -29,12 +29,14 @@ print( necrolua.typedef(Info.Index, Info.NameLuaStr) )
 -- List all symbols related to the Player class.
 necrolua.enumsymbols("c_Player::*", function(symbol_info)
   print(symbol_info.NameLuaStr)
+  return true -- this shouldn't be necessary but it currently is; see [#3](https://github.com/ManuelBlanc/NecroLua/issues/3)
 end)
 ```
 ```lua
 -- List all types that contain "Stair".
 necrolua.enumtypes("*Stair*", function(symbol_info)
   print(symbol_info.NameLuaStr)
+  return true -- this shouldn't be necessary but it currently is; see [#3](https://github.com/ManuelBlanc/NecroLua/issues/3)
 end)
 ```
 ### `necrolua.hook`
