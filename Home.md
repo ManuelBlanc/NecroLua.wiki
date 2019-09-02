@@ -29,16 +29,17 @@ print( necrolua.typedef(Info.Index, Info.NameLuaStr) )
 -- List all symbols related to the Player class.
 necrolua.enumsymbols("c_Player::*", function(symbol_info)
   print(symbol_info.NameLuaStr)
-  return true -- this shouldn't be necessary but it currently is; see [#3](https://github.com/ManuelBlanc/NecroLua/issues/3)
+  return true
 end)
 ```
 ```lua
 -- List all types that contain "Stair".
 necrolua.enumtypes("*Stair*", function(symbol_info)
   print(symbol_info.NameLuaStr)
-  return true -- this shouldn't be necessary but it currently is; see [#3](https://github.com/ManuelBlanc/NecroLua/issues/3)
+  return true
 end)
 ```
+(The `return true` at the end of these callbacks is necessary at the moment; see [#3](https://github.com/ManuelBlanc/NecroLua/issues/3))
 ### `necrolua.hook`
 ```lua
 necrolua.hook(symbol, handler)
